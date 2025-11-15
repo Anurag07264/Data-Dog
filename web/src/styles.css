@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App background */
+body {
+  @apply bg-gradient-to-tr from-blue-50 to-blue-100 text-gray-800 min-h-screen;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Card container */
+.card {
+  @apply bg-white p-6 rounded-2xl shadow-xl;
+}
+
+/* Premium Floating Label Input */
+.input-group {
+  @apply relative;
+}
+
+.input-field {
+  @apply block w-full px-4 py-3 text-gray-900 bg-white border border-gray-300 rounded-xl
+    appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+}
+
+.input-label {
+  @apply absolute text-gray-500 duration-200 pointer-events-none left-4 
+    transform -translate-y-1/2 bg-white px-1;
+  top: 50%;
+}
+
+/* When user types → label floats */
+.input-field:not(:placeholder-shown) + .input-label,
+.input-field:focus + .input-label {
+  top: 0.1rem;
+  @apply text-xs text-blue-600;
+}
+
+/* Premium button */
+.btn-primary {
+  @apply w-full py-3 bg-blue-600 text-white font-semibold rounded-xl shadow-lg 
+    active:scale-95 transition;
+}
+
+/* Back button */
+.btn-back {
+  @apply inline-flex items-center text-blue-700 font-semibold mb-4;
+}
+
+
+/* ---------- Form row: label + input inline ---------- */
+/* container for one row */
+.form-row {
+  @apply flex items-center gap-4;
+}
+
+/* label on left (fixed width on mobile-friendly layout) */
+.field-label {
+  @apply w-32 text-sm font-medium text-gray-700;
+}
+
+/* input container stretches to remaining width */
+.field-control {
+  @apply flex-1;
+}
+
+/* input visual style (applied to inputs/selects) */
+.field-input {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-xl bg-white
+         focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-500
+         transition-shadow duration-150;
+}
+
+/* stronger highlight (used only if you want extra emphasis) */
+.field-input:focus {
+  box-shadow: 0 6px 18px rgba(59,130,246,0.12);
+}
+
+/* small helper / placeholder styling */
+.field-help {
+  @apply text-xs text-gray-400 mt-1;
+}
+
+/* responsive: on very small screens make label narrower */
+@media (max-width: 420px) {
+  .field-label { @apply w-28 text-sm; }
+}
